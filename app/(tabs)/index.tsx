@@ -1,31 +1,41 @@
-import { StyleSheet } from 'react-native';
+import { useACActiveAccount, useACDappClient } from "@aptos-connect/react-native-dapp-sdk";
+import { Link, useRouter } from "expo-router";
+import { useEffect } from "react";
+import { Text, View } from "react-native";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function HomeScreen() {
+  const client = useACDappClient();
+  const account = useACActiveAccount(client);
+  const router = useRouter();
 
-export default function TabOneScreen() {
+  useEffect(() => {
+    if (!account) {
+      router.replace("/");
+    }
+  }, [account, router]);
+
+  if (!account) {
+    return null;
+  }
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+    <View className="flex-1 items-center justify-center bg-white px-6 dark:bg-gray-900">
+      <Text className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">
+        Hoş Geldin!
+      </Text>
+      {account && (
+        <Text
+          className="mb-6 max-w-full truncate px-4 py-2 font-mono text-sm text-gray-600 dark:text-gray-400"
+          numberOfLines={1}
+        >
+          {account.address}
+        </Text>
+      )}
+      <Link href="/trivia/1" asChild>
+        <View className="rounded-lg bg-blue-600 px-8 py-4 active:opacity-80">
+          <Text className="font-semibold text-white">Trivia Başlat</Text>
+        </View>
+      </Link>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
