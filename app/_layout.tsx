@@ -8,6 +8,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import "react-native-reanimated";
 
+import { SimulatorAuthProvider } from "@/contexts/SimulatorAuthContext";
 import { useColorScheme } from "@/components/useColorScheme";
 import { APTOS_CONFIG } from "@/lib/aptos";
 
@@ -48,7 +49,9 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <ReactNativeACDappClientContextProvider config={APTOS_CONFIG}>
-        <RootLayoutNav />
+        <SimulatorAuthProvider>
+          <RootLayoutNav />
+        </SimulatorAuthProvider>
       </ReactNativeACDappClientContextProvider>
     </QueryClientProvider>
   );
@@ -62,7 +65,10 @@ function RootLayoutNav() {
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="trivia/[id]" options={{ headerShown: true, title: "Trivia" }} />
+        <Stack.Screen name="trivia/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="trivia/result" options={{ headerShown: false }} />
+        <Stack.Screen name="play/versus" options={{ headerShown: false }} />
+        <Stack.Screen name="play/events" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: "modal" }} />
       </Stack>
     </ThemeProvider>

@@ -1,14 +1,29 @@
-import { useACActiveAccount, useACDappClient } from "@aptos-connect/react-native-dapp-sdk";
+import { useACDappClient } from "@aptos-connect/react-native-dapp-sdk";
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
+
+import { useSimulatorAuth } from "@/contexts/SimulatorAuthContext";
+import { useActiveAccount } from "@/hooks/useActiveAccount";
 
 export default function ProfileScreen() {
   const client = useACDappClient();
-  const account = useACActiveAccount(client);
+  const account = useActiveAccount();
+  const { isSimulatorMode, logoutSimulator } = useSimulatorAuth();
   const router = useRouter();
 
+  useEffect(() => {
+    if (!account) {
+      router.replace("/");
+    }
+  }, [account, router]);
+
   const handleDisconnect = async () => {
-    await client.disconnect();
+    if (isSimulatorMode) {
+      logoutSimulator();
+    } else if (client) {
+      await client.disconnect();
+    }
     router.replace("/");
   };
 
@@ -19,6 +34,11 @@ export default function ProfileScreen() {
       </Text>
       {account && (
         <>
+          {isSimulatorMode && (
+            <Text className="mb-2 text-xs text-amber-600 dark:text-amber-400">
+              Simülatör modu
+            </Text>
+          )}
           <Text
             className="mb-6 max-w-full truncate px-4 py-2 font-mono text-sm text-gray-600 dark:text-gray-400"
             numberOfLines={1}
