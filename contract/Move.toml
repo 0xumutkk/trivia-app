@@ -1,0 +1,11 @@
+[package]
+name = "quiz3"
+version = "1.0.0"
+
+[addresses]
+quiz3 = "0x13101ba0c1e443d69b3a3c299ad6c7b338418a0665cfa0392960a2801f795356"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "aptos-release-v1.8"
+subdir = "aptos-framework"
