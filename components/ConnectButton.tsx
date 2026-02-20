@@ -1,4 +1,3 @@
-import { useACDappClient } from "@aptos-connect/react-native-dapp-sdk";
 import { useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -8,48 +7,30 @@ import {
   View,
 } from "react-native";
 
-const CONNECT_TIMEOUT_MS = 60000; // 60 saniye
+import { useAuthAdapter } from "@/hooks/useAuthAdapter";
 
 export function ConnectButton() {
-  const acDappClient = useACDappClient();
+  const { connectWallet } = useAuthAdapter();
   const [isConnecting, setIsConnecting] = useState(false);
   const cancelledRef = useRef(false);
 
   const handleConnect = async () => {
-    if (!acDappClient) return;
     cancelledRef.current = false;
     setIsConnecting(true);
     try {
-      const timeoutMs = CONNECT_TIMEOUT_MS;
-      const connectPromise = acDappClient.connect();
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("TIMEOUT")), timeoutMs)
-      );
-
-      const response = await Promise.race([connectPromise, timeoutPromise]);
+      const response = await connectWallet();
 
       if (cancelledRef.current) return;
 
       if (response.status === "approved") {
         // Connected successfully - layout will redirect
+      } else if (response.status === "cancelled") {
+        Alert.alert("Bağlantı tamamlanamadı", response.message, [
+          { text: "Tamam" },
+        ]);
       } else {
-        Alert.alert(
-          "Bağlantı tamamlanamadı",
-          "Giriş iptal edildi veya callback alınamadı. Tarayıcı penceresini kapatıp tekrar deneyin.",
-          [{ text: "Tamam" }]
-        );
+        Alert.alert("Hata", response.message, [{ text: "Tamam" }]);
       }
-    } catch (error) {
-      if (cancelledRef.current) return;
-      const isTimeout = error instanceof Error && error.message === "TIMEOUT";
-      console.error("Connect error:", error);
-      Alert.alert(
-        "Hata",
-        isTimeout
-          ? "Bağlantı zaman aşımına uğradı. Tarayıcı penceresini kapatıp tekrar deneyin."
-          : "Bağlantı hatası. Tekrar deneyin.",
-        [{ text: "Tamam" }]
-      );
     } finally {
       setIsConnecting(false);
     }
@@ -59,10 +40,6 @@ export function ConnectButton() {
     cancelledRef.current = true;
     setIsConnecting(false);
   };
-
-  if (!acDappClient) {
-    return null;
-  }
 
   return (
     <View className="items-center gap-2">

@@ -2,7 +2,10 @@
 
 import React, { createContext, useContext, useState } from "react";
 
-const MOCK_ADDRESS = "0xsimulator1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab";
+import { getSimulatorAccountAddress } from "@/lib/simulator-wallet";
+
+const FALLBACK_MOCK_ADDRESS =
+  "0xsimulator1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab";
 
 type SimulatorAuthContextType = {
   mockAccount: string | null;
@@ -17,7 +20,8 @@ export function SimulatorAuthProvider({ children }: { children: React.ReactNode 
   const [mockAccount, setMockAccount] = useState<string | null>(null);
 
   const loginAsSimulator = () => {
-    setMockAccount(MOCK_ADDRESS);
+    const simulatorAddress = getSimulatorAccountAddress();
+    setMockAccount(simulatorAddress ?? FALLBACK_MOCK_ADDRESS);
   };
 
   const logoutSimulator = () => {
