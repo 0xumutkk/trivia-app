@@ -46,9 +46,27 @@ Bu aşamada web platformu desteklenmemektedir. Aptos Connect React Native SDK ve
 - **Network**: Aptos Testnet
 - **Config**: `lib/aptos.ts`
 
+## Quiz Sonucunu Zincire Gönderme
+
+Quiz bitiminde skor Aptos Testnet'e yazılabilir.
+
+### Simülatör Modu
+
+1. `.env` oluştur (`.env.example` referans)
+2. `EXPO_PUBLIC_SIMULATOR_PRIVATE_KEY`: Test cüzdanı private key (Faucet'ten APT alın)
+3. `EXPO_PUBLIC_QUIZ_MODULE_ADDRESS`: Deploy edilen kontrat adresi
+
+### Move Kontratı Deploy
+
+```bash
+cd contract
+aptos move compile --named-addresses quiz3=<YOUR_ADDRESS>
+aptos move publish --named-addresses quiz3=<YOUR_ADDRESS> --assume-yes
+```
+
 ## Ekranlar
 
-- **Login**: Google ile Giriş Yap
-- **Ana Sayfa**: Bağlı adres, Trivia başlat
-- **Profil**: Hesap adresi, Çıkış Yap
-- **Trivia**: Örnek soru-cevap (mock veri)
+- **Login**: Google ile Giriş Yap / Simülatör Modu
+- **Ana Sayfa**: Hemen Oyna (Tek Başına, Karşılıklı, Etkinlikler)
+- **Trivia**: Soru-cevap, skor, timer
+- **Sonuç**: Skor, Zincire Gönder butonu
