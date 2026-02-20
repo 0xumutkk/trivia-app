@@ -67,6 +67,7 @@ function RootLayoutNav() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="trivia/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="trivia/result" options={{ headerShown: false }} />
+        <Stack.Screen name="play/categories" options={{ headerShown: false }} />
         <Stack.Screen name="play/versus" options={{ headerShown: false }} />
         <Stack.Screen name="play/events" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: "modal" }} />

@@ -3,12 +3,10 @@ import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { ConnectButton } from "@/components/ConnectButton";
-import { useSimulatorAuth } from "@/contexts/SimulatorAuthContext";
-import { useActiveAccount } from "@/hooks/useActiveAccount";
+import { useAuthAdapter } from "@/hooks/useAuthAdapter";
 
 export default function LoginScreen() {
-  const account = useActiveAccount();
-  const { loginAsSimulator, isSimulatorMode } = useSimulatorAuth();
+  const { account, connectSimulator, isSimulatorMode } = useAuthAdapter();
   const router = useRouter();
 
   useEffect(() => {
@@ -18,7 +16,7 @@ export default function LoginScreen() {
   }, [account, router]);
 
   const handleSimulatorLogin = () => {
-    loginAsSimulator();
+    connectSimulator();
     router.replace("/(tabs)");
   };
 

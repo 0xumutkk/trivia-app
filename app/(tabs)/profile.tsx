@@ -1,15 +1,11 @@
-import { useACDappClient } from "@aptos-connect/react-native-dapp-sdk";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { useSimulatorAuth } from "@/contexts/SimulatorAuthContext";
-import { useActiveAccount } from "@/hooks/useActiveAccount";
+import { useAuthAdapter } from "@/hooks/useAuthAdapter";
 
 export default function ProfileScreen() {
-  const client = useACDappClient();
-  const account = useActiveAccount();
-  const { isSimulatorMode, logoutSimulator } = useSimulatorAuth();
+  const { account, isSimulatorMode, disconnect } = useAuthAdapter();
   const router = useRouter();
 
   useEffect(() => {
@@ -19,11 +15,7 @@ export default function ProfileScreen() {
   }, [account, router]);
 
   const handleDisconnect = async () => {
-    if (isSimulatorMode) {
-      logoutSimulator();
-    } else if (client) {
-      await client.disconnect();
-    }
+    await disconnect();
     router.replace("/");
   };
 

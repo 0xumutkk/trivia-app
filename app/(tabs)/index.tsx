@@ -2,12 +2,10 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { useSimulatorAuth } from "@/contexts/SimulatorAuthContext";
-import { useActiveAccount } from "@/hooks/useActiveAccount";
+import { useAuthAdapter } from "@/hooks/useAuthAdapter";
 
 export default function HomeScreen() {
-  const account = useActiveAccount();
-  const { isSimulatorMode } = useSimulatorAuth();
+  const { account, isSimulatorMode } = useAuthAdapter();
   const router = useRouter();
 
   useEffect(() => {
@@ -21,7 +19,7 @@ export default function HomeScreen() {
   }
 
   const handleTekBasina = () => {
-    router.push(`/trivia/1`);
+    router.push("/play/categories" as never);
   };
 
   const handleKarsilikli = () => {

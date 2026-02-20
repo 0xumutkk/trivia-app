@@ -9,6 +9,21 @@ export type TriviaQuestion = {
   timeLimit: number;
 };
 
+export type TriviaCategory =
+  | "all"
+  | "teknoloji"
+  | "bilim"
+  | "coğrafya"
+  | "spor";
+
+const CATEGORY_LABELS: Record<TriviaCategory, string> = {
+  all: "Tüm Kategoriler",
+  teknoloji: "Teknoloji",
+  bilim: "Bilim",
+  coğrafya: "Coğrafya",
+  spor: "Spor",
+};
+
 export const MOCK_QUESTIONS: TriviaQuestion[] = [
   {
     id: "1",
@@ -88,3 +103,32 @@ export const MOCK_QUESTIONS: TriviaQuestion[] = [
 ];
 
 export const TOTAL_QUESTIONS = MOCK_QUESTIONS.length;
+
+export const TRIVIA_CATEGORIES = (
+  Object.keys(CATEGORY_LABELS) as TriviaCategory[]
+).map((id) => ({
+  id,
+  label: CATEGORY_LABELS[id],
+}));
+
+export function isValidTriviaCategory(
+  category: string | undefined
+): category is TriviaCategory {
+  return !!category && category in CATEGORY_LABELS;
+}
+
+export function getQuestionsByCategory(
+  category: string | undefined
+): TriviaQuestion[] {
+  if (!category || category === "all") {
+    return MOCK_QUESTIONS;
+  }
+  return MOCK_QUESTIONS.filter((question) => question.category === category);
+}
+
+export function getCategoryLabel(category: string | undefined): string {
+  if (!category || !isValidTriviaCategory(category)) {
+    return CATEGORY_LABELS.all;
+  }
+  return CATEGORY_LABELS[category];
+}
