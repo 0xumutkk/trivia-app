@@ -13,10 +13,12 @@ export type SubmitQuizResultResult =
   | { success: true; hash: string }
   | { success: false; error: string };
 
+const LEGACY_SUBMIT_ENABLED =
+  process.env.EXPO_PUBLIC_ENABLE_LEGACY_SUBMIT === "true";
+
 /**
- * Submit quiz score to Aptos blockchain.
- * Simulator: uses private key directly.
- * Real: uses Aptos Connect signAndSubmitTransaction.
+ * Legacy-only direct score submitter.
+ * V2 contract flow should use: season finalize + merkle proof claim.
  */
 export async function submitQuizResult(
   params: SubmitQuizResultParams
@@ -24,6 +26,14 @@ export async function submitQuizResult(
   const { address, score, isSimulatorMode, acDappClient } = params;
   const moduleAddress = getQuizModuleAddress();
   const functionId = `${moduleAddress}::quiz3::submit_score`;
+
+  if (!LEGACY_SUBMIT_ENABLED) {
+    return {
+      success: false,
+      error:
+        "Kontrat V2 aktif. Doğrudan submit_score kapalıdır. Akış: sezon finalize + merkle proof ile claim_verified_score.",
+    };
+  }
 
   if (isSimulatorMode) {
     const account = getSimulatorAccount();

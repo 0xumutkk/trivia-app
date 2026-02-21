@@ -46,9 +46,17 @@ Bu aşamada web platformu desteklenmemektedir. Aptos Connect React Native SDK ve
 - **Network**: Aptos Testnet
 - **Config**: `lib/aptos.ts`
 
-## Quiz Sonucunu Zincire Gönderme
+## On-Chain Akış (V2)
 
-Quiz bitiminde skor Aptos Testnet'e yazılabilir.
+`contract` altındaki Move Kontrat V2 ile akış artık sezon bazlıdır:
+
+- sezon aç/kapat
+- round commitment hash kaydı
+- batch sonuç kaydı
+- merkle root finalize
+- proof ile doğrulanabilir skor claim
+
+Detaylı komutlar için: `contract/README.md`
 
 ### Simülatör Modu
 
